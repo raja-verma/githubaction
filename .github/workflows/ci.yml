@@ -1,0 +1,41 @@
+name: CI
+
+# WHEN the workflow runs
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# WHAT it does: a list of jobs. Each job runs on its own fresh machine.
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install test tool
+        run: pip install pytest
+
+      - name: Run tests
+        run: pytest -v
+
+  docker:
+    # runs only if the "test" job passed
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t demo:${{ github.sha }} .
+
+      - name: Run the image once to check it works
+        run: docker run --rm demo:${{ github.sha }}
