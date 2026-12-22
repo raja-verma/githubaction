@@ -1,6 +1,6 @@
 name: second workflow
 
-on: workflow_dispatch:
+on: workflow_dispatch
     # push:
     # workflow_dispatch:
 
