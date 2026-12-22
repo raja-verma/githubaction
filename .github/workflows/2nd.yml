@@ -15,4 +15,3 @@ jobs:
     steps:
       - name: welcome
         run: echo "bye bye"
-
